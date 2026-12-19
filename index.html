@@ -29,7 +29,8 @@
   details{margin-top:10px;background:var(--ans);border-radius:8px;padding:6px 12px}
   details summary{cursor:pointer;color:var(--green);font-weight:600}
   details div{padding:6px 0}
-  .graph{display:block;margin:10px auto;max-width:280px}
+  .graph{display:block;margin:10px auto;max-width:280px;direction:ltr}
+  .graph.plot{background:#fff;border-radius:6px}
   footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px}
   @media print{.toolbar,details summary{display:none} details{display:block}}
 </style>
@@ -51,14 +52,18 @@
   <div class="q"><span class="num">1)</span> <span class="m">f(x) = 2<sup>x − 1</sup> + 3</span>
     <details><summary>الإجابة</summary><div>
       المجال: جميع الأعداد الحقيقية <span class="m">(−∞, ∞)</span><br>
-      المدى: <span class="m">{ y | y &gt; 3 }</span> — خط التقارب الأفقي <span class="m">y = 3</span>، والدالة متزايدة وتمر بالنقطة <span class="m">(1, 4)</span>.
+      المدى: <span class="m">{ y | y &gt; 3 }</span> — خط التقارب الأفقي <span class="m">y = 3</span>، والدالة متزايدة.<br>
+      جدول قيم: <span class="m">(−1, 3.25) , (0, 3.5) , (1, 4) , (2, 5) , (3, 7)</span>
+      <svg class="graph plot" id="g1" viewBox="0 0 260 260" xmlns="http://www.w3.org/2000/svg" aria-label="التمثيل البياني للدالة f(x) = 2^(x−1) + 3"></svg>
     </div></details>
   </div>
 
   <div class="q"><span class="num">2)</span> <span class="m">f(x) = 3<span class="frac"><span>2</span><span>3</span></span><sup>x + 2</sup> − 1</span>
     <details><summary>الإجابة</summary><div>
       المجال: جميع الأعداد الحقيقية <span class="m">(−∞, ∞)</span><br>
-      المدى: <span class="m">{ y | y &gt; −1 }</span> — خط التقارب الأفقي <span class="m">y = −1</span>، والدالة متناقصة وتمر بالنقطة <span class="m">(−2, 2)</span>.
+      المدى: <span class="m">{ y | y &gt; −1 }</span> — خط التقارب الأفقي <span class="m">y = −1</span>، والدالة متناقصة.<br>
+      جدول قيم: <span class="m">(−4, 5.75) , (−3, 3.5) , (−2, 2) , (−1, 1) , (0, 0.33)</span>
+      <svg class="graph plot" id="g2" viewBox="0 0 260 260" xmlns="http://www.w3.org/2000/svg" aria-label="التمثيل البياني للدالة f(x) = 3(2/3)^(x+2) − 1"></svg>
     </div></details>
   </div>
 
@@ -233,6 +238,30 @@
     }
     document.getElementById('curve').setAttribute('d','M'+pts.join(' L'));
   })();
+
+  // رسم عام: شبكة ومحاور ومنحنى وخط تقارب أفقي ونقاط
+  function plot(id,o){
+    const svg=document.getElementById(id), W=260, H=260, NS='http://www.w3.org/2000/svg';
+    const sx=W/(o.x1-o.x0), sy=H/(o.y1-o.y0);
+    const X=x=>(x-o.x0)*sx, Y=y=>H-(y-o.y0)*sy;
+    const el=(t,a,txt)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;svg.appendChild(e);return e;};
+    for(let x=Math.ceil(o.x0);x<=o.x1;x++) el('line',{x1:X(x),y1:0,x2:X(x),y2:H,stroke:'#e2e2e2'});
+    for(let y=Math.ceil(o.y0);y<=o.y1;y++) el('line',{x1:0,y1:Y(y),x2:W,y2:Y(y),stroke:'#e2e2e2'});
+    el('line',{x1:0,y1:Y(0),x2:W,y2:Y(0),stroke:'#333','stroke-width':1.5});
+    el('line',{x1:X(0),y1:0,x2:X(0),y2:H,stroke:'#333','stroke-width':1.5});
+    const lab={'font-size':10,fill:'#333','font-family':'sans-serif'};
+    for(let x=Math.ceil(o.x0)+1;x<o.x1;x++) if(x) el('text',Object.assign({x:X(x)-3,y:Y(0)+12},lab),x<0?'−'+(-x):x);
+    for(let y=Math.ceil(o.y0)+1;y<o.y1;y++) if(y) el('text',Object.assign({x:X(0)+4,y:Y(y)+4},lab),y<0?'−'+(-y):y);
+    el('text',Object.assign({x:W-10,y:Y(0)-4},lab),'x'); el('text',Object.assign({x:X(0)+5,y:10},lab),'y');
+    el('line',{x1:0,y1:Y(o.asym),x2:W,y2:Y(o.asym),stroke:'#c0392b','stroke-dasharray':'5 4','stroke-width':1.3});
+    el('text',{x:6,y:Y(o.asym)-5,'font-size':10,fill:'#c0392b','font-family':'sans-serif'},'y = '+(o.asym<0?'−'+(-o.asym):o.asym));
+    const pts=[];
+    for(let x=o.x0;x<=o.x1;x+=0.02){const y=o.f(x); if(y>=o.y0-1&&y<=o.y1+1) pts.push(X(x).toFixed(1)+','+Y(y).toFixed(1));}
+    el('path',{d:'M'+pts.join(' L'),fill:'none',stroke:'#1a5fb4','stroke-width':2.5});
+    o.pts.forEach(x=>el('circle',{cx:X(x),cy:Y(o.f(x)),r:3.2,fill:'#1a5fb4'}));
+  }
+  plot('g1',{x0:-4,x1:5,y0:-1,y1:8,asym:3,f:x=>Math.pow(2,x-1)+3,pts:[-1,0,1,2,3]});
+  plot('g2',{x0:-5,x1:4,y0:-2,y1:7,asym:-1,f:x=>3*Math.pow(2/3,x+2)-1,pts:[-4,-3,-2,-1,0]});
 </script>
 </body>
 </html>
