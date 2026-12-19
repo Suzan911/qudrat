@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختبار الفصل 2 – الدوال الأسية واللوغاريتمية (نموذج بقيم جديدة)</title>
+<style>
+  :root{--green:#1f6b4a;--ink:#1d1d1f;--muted:#5f6368;--line:#e3e3e3;--bg:#f7f7f5;--ans:#eef7f1}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",sans-serif;background:var(--bg);color:var(--ink);line-height:1.9}
+  header{background:var(--green);color:#fff;padding:22px 16px;text-align:center}
+  header h1{margin:0;font-size:1.6rem}
+  header p{margin:4px 0 0;opacity:.85;font-size:.95rem}
+  main{max-width:860px;margin:0 auto;padding:20px 14px 60px}
+  .toolbar{display:flex;gap:10px;justify-content:center;margin-bottom:18px;flex-wrap:wrap}
+  button{font:inherit;cursor:pointer;border:1px solid var(--green);background:#fff;color:var(--green);border-radius:8px;padding:6px 14px}
+  button:hover{background:var(--green);color:#fff}
+  .section-title{color:var(--green);border-bottom:2px solid var(--green);padding-bottom:4px;margin:30px 0 12px;font-size:1.15rem}
+  .q{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:12px 0}
+  .q .num{display:inline-block;min-width:2.2em;font-weight:700;color:var(--green)}
+  .tag{font-weight:700;color:var(--green)}
+  .m{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:"Cambria Math","Times New Roman",serif;font-size:1.08em;white-space:nowrap}
+  .frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.9em;margin:0 2px}
+  .frac>span:first-child{border-bottom:1px solid currentColor;padding:0 2px}
+  ol.sub{margin:6px 0;padding-right:24px}
+  ol.sub li{margin:4px 0}
+  .choices{display:grid;grid-template-columns:1fr 1fr;gap:6px 24px;margin:8px 0 0;padding:0;list-style:none}
+  .choices li b{color:var(--green);margin-left:6px}
+  details{margin-top:10px;background:var(--ans);border-radius:8px;padding:6px 12px}
+  details summary{cursor:pointer;color:var(--green);font-weight:600}
+  details div{padding:6px 0}
+  .graph{display:block;margin:10px auto;max-width:280px}
+  footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px}
+  @media print{.toolbar,details summary{display:none} details{display:block}}
+</style>
+</head>
+<body>
+<header>
+  <h1>اختبار الفصل 2</h1>
+  <p>الدوال الأسية واللوغاريتمية — نموذج تدريبي بقيم مختلفة عن الكتاب</p>
+</header>
+<main>
+  <div class="toolbar">
+    <button onclick="document.querySelectorAll('details').forEach(d=>d.open=true)">إظهار كل الإجابات</button>
+    <button onclick="document.querySelectorAll('details').forEach(d=>d.open=false)">إخفاء كل الإجابات</button>
+    <button onclick="window.print()">طباعة</button>
+  </div>
+
+  <h2 class="section-title">مثّل كل دالة مما يأتي بيانيًا، وحدّد مجالها ومداها</h2>
+
+  <div class="q"><span class="num">1)</span> <span class="m">f(x) = 2<sup>x − 1</sup> + 3</span>
+    <details><summary>الإجابة</summary><div>
+      المجال: جميع الأعداد الحقيقية <span class="m">(−∞, ∞)</span><br>
+      المدى: <span class="m">{ y | y &gt; 3 }</span> — خط التقارب الأفقي <span class="m">y = 3</span>، والدالة متزايدة وتمر بالنقطة <span class="m">(1, 4)</span>.
+    </div></details>
+  </div>
+
+  <div class="q"><span class="num">2)</span> <span class="m">f(x) = 3<span class="frac"><span>2</span><span>3</span></span><sup>x + 2</sup> − 1</span>
+    <details><summary>الإجابة</summary><div>
+      المجال: جميع الأعداد الحقيقية <span class="m">(−∞, ∞)</span><br>
+      المدى: <span class="m">{ y | y &gt; −1 }</span> — خط التقارب الأفقي <span class="m">y = −1</span>، والدالة متناقصة وتمر بالنقطة <span class="m">(−2, 2)</span>.
+    </div></details>
+  </div>
+
+  <h2 class="section-title">حُلّ كل معادلة أو متباينة مما يأتي، وقرّب الناتج إلى أقرب أربع منازل عشرية كلما لزم ذلك</h2>
+
+  <div class="q"><span class="num">3)</span> <span class="m">4<sup>c + 2</sup> = 8<sup>2c − 1</sup></span>
+    <details><summary>الإجابة</summary><div>
+      <span class="m">2<sup>2c + 4</sup> = 2<sup>6c − 3</sup></span> ⇐ <span class="m">2c + 4 = 6c − 3</span> ⇐ <span class="m">c = <span class="frac"><span>7</span><span>4</span></span> = 1.75</span>
+    </div></details>
+  </div>
+
+  <div class="q"><span class="num">4)</span> <span class="m">4<sup>x − 1</sup> &gt; <span class="frac"><span>1</span><span>8</span></span><sup>x</sup></span>
+    <details><summary>الإجابة</summary><div>
+      <span class="m">2<sup>2x − 2</sup> &gt; 2<sup>−3x</sup></span> ⇐ <span class="m">2x − 2 &gt; −3x</span> ⇐ <span class="m">x &gt; <span class="frac"><span>2</span><span>5</span></span></span> أي <span class="m">x &gt; 0.4</span>
+    </div></details>
+  </div>
+
+  <div class="q"><span class="num">5)</span> <span class="m">3<sup>a + 4</sup> = 5<sup>2a − 1</sup></span>
+    <details><summary>الإجابة</summary><div>
+      بأخذ اللوغاريتم للطرفين: <span class="m">(a + 4) log 3 = (2a − 1) log 5</span><br>
+      <span class="m">a = <span class="frac"><span>log 5 + 4 log 3</span><span>2 log 5 − log 3</span></span> ≈ 2.8317</span>
+    </div></details>
+  </div>
+
+  <div class="q"><span class="num">6)</span> <span class="m">log<sub>3</sub>(x<sup>2</sup> − 8) = log<sub>3</sub> 2x</span>
+    <details><summary>الإجابة</summary><div>
+      <span class="m">x<sup>2</sup> − 2x − 8 = 0</span> ⇐ <span class="m">(x − 4)(x + 2) = 0</span><br>
+      <span class="m">x = 4</span> (نستبعد <span class="m">x = −2</span> لأن <span class="m">2x</span> يكون سالبًا)
+    </div></details>
+  </div>
+
+  <div class="q"><span class="num">7)</span> <span class="m">log<sub>4</sub> x &gt; 3</span>
+    <details><summary>الإجابة</summary><div><span class="m">x &gt; 4<sup>3</sup></span> ⇐ <span class="m">x &gt; 64</span></div></details>
+  </div>
+
+  <div class="q"><span class="num">8)</span> <span class="m">log<sub>2</sub> x + log<sub>2</sub>(x − 4) = log<sub>2</sub> 5</span>
+    <details><summary>الإجابة</summary><div>
+      <span class="m">x(x − 4) = 5</span> ⇐ <span class="m">x<sup>2</sup> − 4x − 5 = 0</span> ⇐ <span class="m">(x − 5)(x + 1) = 0</span><br>
+      <span class="m">x = 5</span> (نستبعد <span class="m">x = −1</span>)
+    </div></details>
+  </div>
+
+  <div class="q"><span class="num">9)</span> <span class="m">5<sup>n + 1</sup> ≤ 9<sup>n</sup></span>
+    <details><summary>الإجابة</summary><div>
+      <span class="m">(n + 1) log 5 ≤ n log 9</span> ⇐ <span class="m">n ≥ <span class="frac"><span>log 5</span><span>log 9 − log 5</span></span> ≈ 2.7381</span>
+    </div></details>
+  </div>
+
+  <h2 class="section-title">استعمل <span class="m">log<sub>3</sub> 7 ≈ 1.7712</span> و <span class="m">log<sub>3</sub> 2 ≈ 0.6309</span> لتقريب قيمة كل مما يأتي إلى أقرب جزء من عشرة آلاف</h2>
+
+  <div class="q"><span class="num">10)</span> <span class="m">log<sub>3</sub> 28</span>
+    <details><summary>الإجابة</summary><div>
+      <span class="m">log<sub>3</sub> 28 = 2 log<sub>3</sub> 2 + log<sub>3</sub> 7 ≈ 2(0.6309) + 1.7712 = 3.0330</span>
+    </div></details>
+  </div>
+
+  <div class="q"><span class="num">11)</span> <span class="m">log<sub>3</sub> <span class="frac"><span>7</span><span>2</span></span></span>
+    <details><summary>الإجابة</summary><div>
+      <span class="m">log<sub>3</sub> 7 − log<sub>3</sub> 2 ≈ 1.7712 − 0.6309 = 1.1403</span>
+    </div></details>
+  </div>
+
+  <div class="q"><span class="num">12)</span> <span class="tag">سكان:</span> كان عدد سكان مدينة ما قبل 12 عامًا 120000 نسمة، ثم تزايد بعد ذلك عددهم بمعدل ثابت كل سنة، ليصبح الآن 168000 نسمة.
+    <ol class="sub" type="a">
+      <li>اكتب دالة أسية يمكن أن تمثّل عدد السكان بعد <span class="m">x</span> سنة إذا استمرت الزيادة بالمعدل نفسه، مقرّبًا الناتج إلى أقرب أربع منازل عشرية.</li>
+      <li>كم يصبح عدد السكان بعد 30 سنة؟</li>
+    </ol>
+    <details><summary>الإجابة</summary><div>
+      a) <span class="m">168000 = 120000(1 + r)<sup>12</sup></span> ⇐ <span class="m">(1 + r)<sup>12</sup> = 1.4</span> ⇐ <span class="m">r ≈ 0.0284</span><br>
+      الدالة: <span class="m">y = 120000(1.0284)<sup>x</sup></span><br>
+      b) <span class="m">y = 120000(1.0284)<sup>30</sup> ≈ 277999</span> نسمة تقريبًا (حوالي 278000)
+    </div></details>
+  </div>
+
+  <div class="q"><span class="num">13)</span> اكتب <span class="m">log<sub>8</sub> 16 = <span class="frac"><span>4</span><span>3</span></span></span> على الصورة الأسية.
+    <details><summary>الإجابة</summary><div><span class="m">8<sup>4/3</sup> = 16</span></div></details>
+  </div>
+
+  <div class="q"><span class="num">14)</span> <span class="tag">اختيار من متعدد:</span> ما قيمة <span class="m">log<sub>3</sub> <span class="frac"><span>1</span><span>81</span></span></span>؟
+    <ul class="choices">
+      <li><b>A</b><span class="m">−4</span></li>
+      <li><b>C</b><span class="m"><span class="frac"><span>1</span><span>4</span></span></span></li>
+      <li><b>B</b><span class="m">−<span class="frac"><span>1</span><span>4</span></span></span></li>
+      <li><b>D</b><span class="m">4</span></li>
+    </ul>
+    <details><summary>الإجابة</summary><div><b>A</b> — لأن <span class="m">3<sup>−4</sup> = <span class="frac"><span>1</span><span>81</span></span></span></div></details>
+  </div>
+
+  <div class="q"><span class="num">15)</span> <span class="tag">زراعة:</span> تمثّل المعادلة <span class="m">y = 2500000(0.97)<sup>x</sup></span> تراجع عدد المزارع في بلد ما، حيث <span class="m">x</span> عدد الأعوام منذ عام 1400 هـ، و <span class="m">y</span> عدد المزارع.
+    <ol class="sub" type="a">
+      <li>كيف يمكنك أن تعرف أن عدد المزارع يتناقص؟</li>
+      <li>بأي نسبة يتناقص عدد المزارع؟</li>
+      <li>تنبّأ بعد كم سنة يصبح عدد المزارع مليون مزرعة.</li>
+    </ol>
+    <details><summary>الإجابة</summary><div>
+      a) لأن الأساس <span class="m">0.97</span> أكبر من 0 وأقل من 1، فالدالة دالة اضمحلال أسي.<br>
+      b) <span class="m">1 − 0.97 = 0.03</span> أي بنسبة <b>3%</b> سنويًا.<br>
+      c) <span class="m">1000000 = 2500000(0.97)<sup>x</sup></span> ⇐ <span class="m">x = <span class="frac"><span>log 0.4</span><span>log 0.97</span></span> ≈ 30.08</span> أي بعد 30 سنة تقريبًا (عام 1430 هـ).
+    </div></details>
+  </div>
+
+  <div class="q"><span class="num">16)</span> <span class="tag">توفير:</span> استثمر خالد مبلغ 60000 ريال في مشروع تجاري متوقعًا ربحًا سنويًا نسبته 6%، بحيث يتم إضافة الأرباح إلى رأس المال شهريًا.
+    <ol class="sub" type="a">
+      <li>ما المبلغ الكلي المتوقع بعد 4 سنوات؟</li>
+      <li>بعد كم سنة يتوقع أن يصبح المبلغ الكلي مثلي المبلغ المستثمر عند البداية؟</li>
+      <li>بعد كم سنة يتوقع أن يصبح المبلغ الكلي 90000 ريال؟</li>
+    </ol>
+    <details><summary>الإجابة</summary><div>
+      الصيغة: <span class="m">A = 60000(1 + <span class="frac"><span>0.06</span><span>12</span></span>)<sup>12t</sup> = 60000(1.005)<sup>12t</sup></span><br>
+      a) <span class="m">A = 60000(1.005)<sup>48</sup> ≈ 76229.35</span> ريال<br>
+      b) <span class="m">(1.005)<sup>12t</sup> = 2</span> ⇐ <span class="m">t = <span class="frac"><span>log 2</span><span>12 log 1.005</span></span> ≈ 11.58</span> سنة<br>
+      c) <span class="m">(1.005)<sup>12t</sup> = 1.5</span> ⇐ <span class="m">t = <span class="frac"><span>log 1.5</span><span>12 log 1.005</span></span> ≈ 6.77</span> سنة
+    </div></details>
+  </div>
+
+  <div class="q"><span class="num">17)</span> <span class="tag">اختيار من متعدد:</span> ما حل المعادلة <span class="m">log<sub>5</sub> 27 − log<sub>5</sub> x = log<sub>5</sub> 3</span>؟
+    <ul class="choices">
+      <li><b>A</b><span class="m"><span class="frac"><span>1</span><span>9</span></span></span></li>
+      <li><b>C</b><span class="m">9</span></li>
+      <li><b>B</b><span class="m">3</span></li>
+      <li><b>D</b><span class="m">24</span></li>
+    </ul>
+    <details><summary>الإجابة</summary><div><b>C</b> — <span class="m"><span class="frac"><span>27</span><span>x</span></span> = 3</span> ⇐ <span class="m">x = 9</span></div></details>
+  </div>
+
+  <div class="q"><span class="num">18)</span> <span class="tag">اختيار من متعدد:</span> أي الدوال الآتية لها التمثيل البياني أدناه؟
+    <svg class="graph" viewBox="0 0 260 220" xmlns="http://www.w3.org/2000/svg" aria-label="تمثيل بياني لدالة لوغاريتمية تمر بالنقاط (-2,0) و(1,2) و(5,3)">
+      <!-- grid: x from -4 to 6, y from -3 to 4 ; 22px per unit; origin at (110,132) -->
+      <g stroke="#ddd" stroke-width="1">
+        <line x1="22" y1="0" x2="22" y2="220"/><line x1="44" y1="0" x2="44" y2="220"/><line x1="66" y1="0" x2="66" y2="220"/><line x1="88" y1="0" x2="88" y2="220"/>
+        <line x1="132" y1="0" x2="132" y2="220"/><line x1="154" y1="0" x2="154" y2="220"/><line x1="176" y1="0" x2="176" y2="220"/><line x1="198" y1="0" x2="198" y2="220"/><line x1="220" y1="0" x2="220" y2="220"/><line x1="242" y1="0" x2="242" y2="220"/>
+        <line x1="0" y1="22" x2="260" y2="22"/><line x1="0" y1="44" x2="260" y2="44"/><line x1="0" y1="66" x2="260" y2="66"/><line x1="0" y1="88" x2="260" y2="88"/><line x1="0" y1="110" x2="260" y2="110"/>
+        <line x1="0" y1="154" x2="260" y2="154"/><line x1="0" y1="176" x2="260" y2="176"/><line x1="0" y1="198" x2="260" y2="198"/>
+      </g>
+      <line x1="0" y1="132" x2="260" y2="132" stroke="#333" stroke-width="1.5"/>
+      <line x1="110" y1="0" x2="110" y2="220" stroke="#333" stroke-width="1.5"/>
+      <g font-size="10" fill="#333" font-family="sans-serif" direction="ltr">
+        <text x="40" y="145">−3</text><text x="62" y="145">−2</text><text x="84" y="145">−1</text>
+        <text x="129" y="145">1</text><text x="151" y="145">2</text><text x="173" y="145">3</text><text x="195" y="145">4</text><text x="217" y="145">5</text>
+        <text x="114" y="114">1</text><text x="114" y="92">2</text><text x="114" y="70">3</text><text x="114" y="48">4</text>
+        <text x="114" y="158">−1</text><text x="114" y="180">−2</text>
+        <text x="250" y="128">x</text><text x="114" y="10">y</text><text x="100" y="145">O</text>
+      </g>
+      <line x1="44" y1="0" x2="44" y2="220" stroke="#999" stroke-dasharray="4 3"/>
+      <path id="curve" fill="none" stroke="#1a5fb4" stroke-width="2.5" d=""/>
+      <g fill="#1a5fb4"><circle cx="66" cy="132" r="3"/><circle cx="132" cy="88" r="3"/><circle cx="220" cy="66" r="3"/></g>
+    </svg>
+    <ul class="choices">
+      <li><b>A</b><span class="m">y = log<sub>2</sub>(x − 3)</span></li>
+      <li><b>C</b><span class="m">y = log<sub>2</sub>(x + 3)</span></li>
+      <li><b>B</b><span class="m">y = 3 log<sub>2</sub> x</span></li>
+      <li><b>D</b><span class="m">y = −3 log<sub>2</sub> x</span></li>
+    </ul>
+    <details><summary>الإجابة</summary><div><b>C</b> — المنحنى له خط تقارب رأسي عند <span class="m">x = −3</span> ويمر بالنقاط <span class="m">(−2, 0)</span> و <span class="m">(1, 2)</span> و <span class="m">(5, 3)</span>، وهذه تحقق <span class="m">y = log<sub>2</sub>(x + 3)</span>.</div></details>
+  </div>
+
+  <div class="q"><span class="num">19)</span> اكتب العبارة اللوغاريتمية <span class="m">−3 log<sub>5</sub> x + 4 log<sub>5</sub>(y − 1) + log<sub>5</sub> w<sup>2</sup></span> بالصورة المختصرة.
+    <details><summary>الإجابة</summary><div>
+      <span class="m">log<sub>5</sub> <span class="frac"><span>w<sup>2</sup>(y − 1)<sup>4</sup></span><span>x<sup>3</sup></span></span></span>
+    </div></details>
+  </div>
+</main>
+<footer>نموذج تدريبي مبني على أسئلة «اختبار الفصل 2» بقيم جديدة، مع إجابات تم التحقق منها حسابيًا.</footer>
+<script>
+  // يرسم منحنى y = log2(x + 3) داخل الشبكة (22 بكسل لكل وحدة، الأصل عند 110,132)
+  (function(){
+    const pts=[];
+    for(let x=-2.97;x<=6.5;x+=0.03){
+      const y=Math.log2(x+3);
+      const px=110+22*x, py=132-22*y;
+      if(py>=0&&py<=220&&px<=260) pts.push(px.toFixed(1)+','+py.toFixed(1));
+    }
+    document.getElementById('curve').setAttribute('d','M'+pts.join(' L'));
+  })();
+</script>
+</body>
+</html>
